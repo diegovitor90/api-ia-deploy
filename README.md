@@ -1,5 +1,7 @@
 # API de IA pronta para produção
 
+[English](README.en.md) · **Português**
+
 Microsserviço que resume e classifica textos com IA, com o que um serviço real precisa: autenticação, limite de uso, monitoramento e tratamento de erros.
 
 ```mermaid
@@ -39,6 +41,8 @@ curl http://localhost:8000/v1/classificacoes \
   -H "Content-Type: application/json" \
   -d '{"texto": "Meu pedido não chegou e preciso dele hoje!"}'
 ```
+
+O idioma da resposta da IA e dos erros segue o cabeçalho `Accept-Language` (`pt` ou `en`; o padrão é português). Os nomes dos campos e os códigos, como `limite_atingido` e `negativo`, não mudam, para o seu programa poder confiar neles.
 
 Para testar sem gastar créditos, use `PROVEDOR=demonstracao` no `.env`. Com Docker e Redis: `docker compose up --build`.
 
