@@ -93,3 +93,7 @@ Rodam sem internet e sem chave.
 
 - A janela do limite é fixa por minuto: um cliente pode concentrar pedidos na virada de uma janela para outra.
 - O limite de tamanho usa o cabeçalho `Content-Length`. Mantenha também um limite no proxy de entrada.
+
+## Licença
+
+[MIT](LICENSE): você pode usar, modificar e distribuir o código, desde que mantenha o aviso de autoria.

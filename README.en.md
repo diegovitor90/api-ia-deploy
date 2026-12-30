@@ -94,3 +94,7 @@ They need no internet and no key.
 
 - The limit uses a fixed one-minute window: a client can bunch requests around the turn of a window.
 - The size limit relies on the `Content-Length` header. Keep a limit on the entry proxy as well.
+
+## License
+
+[MIT](LICENSE): you may use, modify and distribute the code as long as you keep the copyright notice.
