@@ -90,6 +90,22 @@ pytest
 
 They need no internet and no key.
 
+## Security
+
+**Protected**
+
+- **Access:** the AI routes and the metrics require a key, stored only as a hash, and the AI routes have a limit per client.
+- **Input and output:** the text has a maximum size, and the model's answer must follow a fixed format.
+- **Logs:** the submitted text and the keys do not appear in logs, and errors do not reveal internal details.
+- **Docker:** the service runs as a user without administrator privileges.
+- **Libraries:** every week GitHub checks for known flaws and opens an issue if it finds any.
+
+**Remaining risk**
+
+- **Prompt injection:** a text can try to change its own summary or classification. Do not use the result for automatic decisions without review.
+- **HTTPS:** the API does not set it up by itself. Publish it behind a service that does, such as Cloud Run.
+- **Data sent out:** the text goes to OpenAI.
+
 ## Limitations
 
 - The limit uses a fixed one-minute window: a client can bunch requests around the turn of a window.

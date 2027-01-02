@@ -89,6 +89,22 @@ pytest
 
 Rodam sem internet e sem chave.
 
+## Segurança
+
+**Protegido**
+
+- **Acesso:** as rotas de IA e as métricas exigem chave, guardada só como hash, e as rotas de IA têm limite por cliente.
+- **Entrada e saída:** o texto tem tamanho máximo, e a resposta do modelo precisa seguir um formato fixo.
+- **Registros:** o texto enviado e as chaves não aparecem nos logs, e os erros não revelam detalhes internos.
+- **Docker:** o serviço roda com um usuário sem privilégios de administrador.
+- **Bibliotecas:** toda semana o GitHub procura falhas conhecidas e abre uma issue se achar alguma.
+
+**Risco que continua**
+
+- **Prompt injection:** um texto pode tentar mudar o próprio resumo ou a própria classificação. Não use o resultado para decisões automáticas sem conferência.
+- **HTTPS:** a API não o configura sozinha. Publique-a atrás de um serviço que faça isso, como o Cloud Run.
+- **Dados enviados:** o texto vai para a OpenAI.
+
 ## Limitações
 
 - A janela do limite é fixa por minuto: um cliente pode concentrar pedidos na virada de uma janela para outra.
